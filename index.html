@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYDRA Athletics — Strength, Boxing, Aqua Training | Miami, FL</title>
+<meta name="description" content="HYDRA Athletics in Miami: strength training, boxing, aqua fitness and mobility coaching. Animated, sweat-drenched, community-driven. Claim a free trial week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06090c; --bg-2:#0a1015; --panel:#0d151b; --panel-2:#101a21;
+  --line:#1c2a33; --aqua:#2fd8f2; --aqua-2:#19a7c4; --deep:#0b3b4a;
+  --text:#c7d3d9; --muted:#8496a0; --white:#ffffff; --amber:#ffb648;
+  --r:18px; --r-s:11px;
+  --shadow:0 22px 48px rgba(0,0,0,.5);
+  --glow:0 0 0 1px rgba(47,216,242,.35), 0 12px 34px rgba(47,216,242,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:'Anton',sans-serif;font-weight:400;color:var(--white);line-height:1.04;letter-spacing:.015em;text-transform:uppercase}
+h1{font-size:clamp(46px,7.4vw,88px)}
+h2{font-size:clamp(32px,4.6vw,50px)}
+h3{font-size:19.5px;font-weight:800;color:var(--white);letter-spacing:.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--aqua);margin-bottom:14px}
+.eyebrow::before{content:"";width:9px;height:12px;background:var(--aqua);border-radius:0 50% 50% 50%;transform:rotate(45deg);display:inline-block}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:999px;font-weight:800;font-size:15.5px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .16s,box-shadow .16s,background .16s;font-family:inherit;letter-spacing:.02em}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-aqua{background:linear-gradient(135deg,var(--aqua),var(--aqua-2));color:#03222b;box-shadow:0 12px 28px rgba(47,216,242,.28)}
+.btn-aqua:hover{box-shadow:0 16px 36px rgba(47,216,242,.42)}
+.btn-ghost{border-color:#2b3f4b;color:var(--white);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--aqua);color:var(--aqua)}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+
+.topbar{background:#04070a;color:#7e939e;font-size:13.5px;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.topbar a{color:var(--aqua);text-decoration:none;font-weight:700}
+
+header.site{position:sticky;top:0;z-index:50;background:rgba(6,10,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+header.site.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-drop{width:34px;height:42px;flex:none;filter:drop-shadow(0 4px 10px rgba(47,216,242,.45))}
+.logo-name{font-family:'Anton',sans-serif;font-size:24px;color:var(--white);letter-spacing:.06em;line-height:1}
+.logo-name span{color:var(--aqua)}
+.logo-sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;font-weight:600;font-size:15px;color:#dbe7ec}
+.nav-links a:hover{color:var(--aqua)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:3px;background:#fff;margin:5px 0;border-radius:2px}
+
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5;transform:scale(1.06);animation:heroZoom 16s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.14)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.62) 0%,rgba(6,9,12,.34) 45%,var(--bg) 98%)}
+#dropCanvas{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:104px;padding-bottom:150px;text-align:center}
+.hero h1 .thin{display:block;color:transparent;-webkit-text-stroke:2px var(--aqua);text-stroke:2px var(--aqua)}
+.hero p.lede{font-size:19px;color:#d5e4ea;max-width:36em;margin:22px auto 0}
+.hero-cta{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:20px;font-size:14px;color:#9db4be;font-weight:600}
+.hero-note b{color:var(--aqua)}
+.wave{display:block;width:100%;height:70px;margin-top:-70px;position:relative;z-index:2}
+
+.ticker{background:linear-gradient(90deg,var(--aqua-2),var(--aqua));overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.02);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite}
+.ticker span{font-family:'Anton',sans-serif;font-size:19px;letter-spacing:.14em;color:#03222b;padding:0 22px;white-space:nowrap;text-transform:uppercase}
+.ticker span i{font-style:normal;opacity:.55;padding-left:44px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section.block{padding:84px 0}
+.sec-head{max-width:660px;margin-bottom:42px}
+.sec-head p{color:var(--muted);margin-top:12px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dstat{text-align:center;padding:10px 6px 0}
+.dstat .drop{width:104px;height:104px;margin:0 auto 14px;background:linear-gradient(160deg,rgba(47,216,242,.22),rgba(47,216,242,.05));border:1.5px solid rgba(47,216,242,.4);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;border-bottom-left-radius:50% 50%;border-radius:0 50% 50% 50%;transform:rotate(45deg);display:grid;place-items:center;transition:transform .3s}
+.dstat:hover .drop{transform:rotate(45deg) scale(1.06)}
+.dstat .drop-in{transform:rotate(-45deg)}
+.dstat .n{font-family:'Anton',sans-serif;font-size:29px;color:#fff;line-height:1}
+.dstat .l{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+
+.programs{background:var(--bg-2)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prog{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px;display:flex;align-items:flex-end;isolation:isolate;background:var(--panel)}
+.prog img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .5s ease}
+.prog:hover img{transform:scale(1.07)}
+.prog::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,12,.05) 40%,rgba(6,9,12,.92) 88%);z-index:-1}
+.prog-body{padding:24px}
+.prog .tag{display:inline-block;background:rgba(47,216,242,.16);border:1px solid rgba(47,216,242,.45);color:var(--aqua);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+.prog p{font-size:14.5px;color:#b9c9d1;margin-top:5px}
+.prog.text-card{align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 120% at 20% 0%,#123240 0%,var(--panel) 60%)}
+.prog.text-card .big{font-family:'Anton',sans-serif;font-size:31px;color:#fff;text-transform:uppercase;line-height:1.15}
+
+.schedule .day-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.day-tabs button{padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;transition:all .15s}
+.day-tabs button:hover{border-color:var(--aqua);color:var(--aqua)}
+.day-tabs button.active{background:var(--aqua);border-color:var(--aqua);color:#03222b}
+.sched-list{display:grid;gap:11px}
+.sched-row{display:grid;grid-template-columns:110px 1fr auto auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;animation:fadeUp .35s ease both}
+.sched-row:nth-child(2){animation-delay:.05s}.sched-row:nth-child(3){animation-delay:.1s}.sched-row:nth-child(4){animation-delay:.15s}.sched-row:nth-child(5){animation-delay:.2s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sched-row .time{font-family:'Anton',sans-serif;font-size:17px;color:var(--aqua);letter-spacing:.04em}
+.sched-row .cls{font-weight:800;color:#fff;font-size:16.5px}
+.sched-row .coach{color:var(--muted);font-size:14px}
+.sched-row .spots{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(47,216,242,.12);color:var(--aqua);white-space:nowrap}
+.sched-row .spots.low{background:rgba(255,182,72,.14);color:var(--amber)}
+
+.coaches .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.coaches img.team{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3.1;object-fit:cover;width:100%;border:1px solid var(--line)}
+.coach-list{display:grid;gap:16px;margin-top:26px}
+.coach{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s,transform .2s}
+.coach:hover{border-color:rgba(47,216,242,.5);transform:translateX(5px)}
+.coach .avatar{width:52px;height:52px;flex:none;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:linear-gradient(140deg,var(--aqua),var(--deep));display:grid;place-items:center}
+.coach .avatar span{transform:rotate(-45deg);font-family:'Anton',sans-serif;color:#fff;font-size:17px}
+.coach p{font-size:14.5px;color:var(--muted)}
+
+.pricing{background:var(--bg-2)}
+.toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin-bottom:36px}
+.toggle button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:800;font-size:14.5px;padding:9px 22px;border-radius:999px;cursor:pointer;transition:all .15s}
+.toggle button.active{background:var(--aqua);color:#03222b}
+.toggle .save{color:var(--aqua-2);font-size:12.5px}
+.toggle button.active .save{color:#065a6e}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.plan-card:hover{transform:translateY(-5px)}
+.plan-card.hot{border-color:var(--aqua);box-shadow:var(--glow);background:linear-gradient(180deg,#0e1e28,var(--panel))}
+.plan-card .pname{font-family:'Anton',sans-serif;font-size:20px;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.plan-card .pdesc{color:var(--muted);font-size:14.5px;margin-top:5px}
+.plan-price{margin:22px 0 4px;display:flex;align-items:baseline;gap:7px}
+.plan-price .amt{font-family:'Anton',sans-serif;font-size:47px;color:#fff;line-height:1}
+.plan-price .per{color:var(--muted);font-weight:600}
+.plan-card ul{list-style:none;margin:18px 0 26px;display:grid;gap:11px;font-size:15px}
+.plan-card li{display:flex;gap:10px;align-items:flex-start}
+.plan-card li svg{flex:none;margin-top:4px}
+.plan-card .btn{margin-top:auto;justify-content:center}
+.hot-badge{align-self:flex-start;background:var(--aqua);color:#03222b;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+
+.bmi .wrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.bmi-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px}
+.bmi-card label{display:block;font-weight:700;font-size:14px;color:#fff;margin-bottom:6px}
+.bmi-card input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-s);background:var(--bg-2);color:#fff;font-family:inherit;font-size:16px;margin-bottom:14px}
+.bmi-card input:focus{border-color:var(--aqua);outline:none;box-shadow:0 0 0 3px rgba(47,216,242,.18)}
+.bmi-result{display:none;margin-top:18px;background:rgba(47,216,242,.08);border:1px solid rgba(47,216,242,.35);border-radius:14px;padding:16px 18px}
+.bmi-result.show{display:block;animation:fadeUp .35s ease both}
+.bmi-result .bignum{font-family:'Anton',sans-serif;font-size:36px;color:var(--aqua)}
+.bmi-result p{font-size:14.5px;color:var(--text)}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;position:relative;overflow:hidden}
+.rev::before{content:"";position:absolute;top:-26px;right:-10px;width:74px;height:88px;background:rgba(47,216,242,.07);border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+.rev .stars{color:var(--amber);letter-spacing:2px;margin-bottom:11px}
+.rev p{font-size:15.5px;color:#d5e0e6}
+.rev .who{margin-top:16px;font-weight:800;color:#fff;font-size:14.5px}
+.rev .meta{font-size:13px;color:var(--muted)}
+
+.trial{background:linear-gradient(140deg,#0a2e3d,#071018 65%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trial .wrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+form.tr{background:rgba(13,21,27,.85);border:1px solid var(--line);border-radius:20px;padding:32px;backdrop-filter:blur(8px)}
+form.tr h3{font-size:23px;margin-bottom:4px}
+form.tr .f-sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-group{margin-bottom:14px}
+.f-group label{display:block;font-weight:700;font-size:14px;color:#fff;margin-bottom:6px}
+.f-group input,.f-group select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-s);font-family:inherit;font-size:15.5px;background:var(--bg-2);color:#fff}
+.f-group input:focus,.f-group select:focus{border-color:var(--aqua);outline:none;box-shadow:0 0 0 3px rgba(47,216,242,.18)}
+form.tr .btn{width:100%;justify-content:center}
+.form-ok{display:none;background:#0c2e1e;border:1px solid #1d5c3d;color:#a7e8c5;border-radius:var(--r-s);padding:14px 16px;font-weight:600;margin-top:16px;font-size:15px}
+.form-ok.show{display:block}
+
+footer{background:#04070a;color:#71868f;padding:54px 0 0;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:40px}
+footer h4{color:#fff;font-size:16.5px;margin-bottom:13px;font-weight:800}
+footer ul{list-style:none;display:grid;gap:9px;font-size:14.5px}
+footer a{color:#71868f;text-decoration:none}
+footer a:hover{color:var(--aqua)}
+.foot-bottom{border-top:1px solid var(--line);padding:17px 0;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo-note{color:#45565f}
+
+.callbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#04070a;border-top:1px solid var(--line);padding:10px 14px;gap:10px}
+.callbar a{flex:1;text-align:center;padding:13px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15.5px}
+.callbar .cb-call{background:#fff;color:#03222b}
+.callbar .cb-book{background:linear-gradient(135deg,var(--aqua),var(--aqua-2));color:#03222b}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.float-drop{position:absolute;color:rgba(47,216,242,.16);animation:floaty 7s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-16px) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .ticker-track,.hero-bg img,.float-drop{animation:none}
+  html{scroll-behavior:auto}
+}
+@media(max-width:1020px){.prog-grid,.reviews-grid,.price-grid{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#060a0d;flex-direction:column;gap:0;padding:8px 22px 16px;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links li{padding:9px 0;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .coaches .wrap,.bmi .wrap,.trial .wrap{grid-template-columns:1fr}
+  .sched-row{grid-template-columns:84px 1fr auto}
+  .sched-row .coach{display:none}
+  .callbar{display:flex}
+  body{padding-bottom:64px}
+}
+@media(max-width:560px){.prog-grid,.reviews-grid,.price-grid{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}section.block{padding:58px 0}.hero .wrap{padding-top:72px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>2400 Biscayne Blvd, Miami, FL · Open 5 AM – 11 PM daily</span>
+    <span>First week free · <a href="tel:+13055550142">(305) 555-0142</a></span>
+  </div>
+</div>
+
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg class="logo-drop" viewBox="0 0 34 42" aria-hidden="true"><path d="M17 1C17 1 3 19.5 3 27.5C3 35.4 9.3 41 17 41C24.7 41 31 35.4 31 27.5C31 19.5 17 1 17 1Z" fill="#2fd8f2"/><path d="M11.5 27.5C11.5 31.5 13.9 34.6 17.5 35.6C15 36.4 9 34.4 9 28.6C9 25.4 11.8 21.6 14.6 17.9C12.9 21.4 11.5 24.6 11.5 27.5Z" fill="#bff2fd" opacity=".8"/></svg>
+      <span><span class="logo-name">HYDRA<span>.</span></span><br><span class="logo-sub">Athletics · Miami</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn btn-aqua" href="#trial" style="padding:11px 22px">Free Trial Week</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-bg"><img src="hero.jpg" alt="An athlete training with battle ropes at HYDRA Athletics"></div>
+  <canvas id="dropCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;display:inline-flex">Strength · Boxing · Aqua · Mobility</p>
+    <h1>Stronger<br><span class="thin">Every Drop</span></h1>
+    <p class="lede">Every drop of sweat is a deposit. HYDRA is Miami's most complete training club — iron, bags, pool and recovery under one roof, with coaches who program every session for you.</p>
+    <div class="hero-cta">
+      <a class="btn btn-aqua" href="#trial">Claim Your Free Week</a>
+      <a class="btn btn-ghost" href="#schedule">See Today's Classes</a>
+    </div>
+    <p class="hero-note"><b>4.9 ★</b> from 1,900+ members · No joining fee this month · Cancel anytime</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,28 C960,56 1200,10 1440,42 L1440,70 L0,70 Z" fill="#06090c"/></svg>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Train Hard <i>💧</i></span><span>Stay Fluid <i>💧</i></span><span>No Excuses <i>💧</i></span><span>Every Drop Counts <i>💧</i></span><span>Miami's Iron Paradise <i>💧</i></span><span>First Week Free <i>💧</i></span>
+  </div>
+</div>
+
+<section class="block stats" style="padding-top:64px">
+  <div class="wrap">
+    <div class="dstat reveal"><div class="drop"><div class="drop-in"><div class="n"><span class="count" data-to="2400">0</span>+</div></div></div><div class="l">Active members</div></div>
+    <div class="dstat reveal"><div class="drop"><div class="drop-in"><div class="n"><span class="count" data-to="38">0</span></div></div></div><div class="l">Expert coaches</div></div>
+    <div class="dstat reveal"><div class="drop"><div class="drop-in"><div class="n"><span class="count" data-to="120">0</span>+</div></div></div><div class="l">Classes / week</div></div>
+    <div class="dstat reveal"><div class="drop"><div class="drop-in"><div class="n"><span class="count" data-to="32">0</span>k</div></div></div><div class="l">Sq ft of training</div></div>
+  </div>
+</section>
+
+<section class="block programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Programs</p>
+      <h2>Pick your poison</h2>
+      <p>Six ways to get stronger — every program includes coaching, progress tracking in the HYDRA app, and access to the recovery zone.</p>
+    </div>
+    <div class="prog-grid">
+      <article class="prog reveal"><img src="strength.jpg" alt="A lifter performing a heavy deadlift"><div class="prog-body"><span class="tag">Iron</span><h3>Strength &amp; Powerlifting</h3><p>Barbell-first coaching, platform area, and programming built around your numbers — not random workouts.</p></div></article>
+      <article class="prog reveal"><img src="boxing.jpg" alt="A boxer training on a heavy bag"><div class="prog-body"><span class="tag">Combat</span><h3>Boxing &amp; Conditioning</h3><p>Bag rounds, footwork and fight conditioning. Gloves provided for your first month — ego checked at the door.</p></div></article>
+      <article class="prog reveal"><img src="aqua.jpg" alt="An aqua fitness class in the HYDRA pool"><div class="prog-body"><span class="tag">Water</span><h3>Aqua Training</h3><p>Low-impact, high-burn pool sessions in our 25m lap pool — kind to joints, ruthless on calories.</p></div></article>
+      <article class="prog reveal"><img src="yoga.jpg" alt="A yoga and mobility class at HYDRA"><div class="prog-body"><span class="tag">Recover</span><h3>Yoga &amp; Mobility</h3><p>The other half of training. Breathwork, deep stretch and joint prep that keeps you lifting for decades.</p></div></article>
+      <article class="prog text-card reveal"><div class="prog-body"><span class="tag">Engine</span><div class="big">HIIT &amp;<br>Metcon</div><p>45-minute metabolic burners — sleds, ropes, assault bikes. In and out before work.</p></div></article>
+      <article class="prog text-card reveal"><div class="prog-body"><span class="tag">1-on-1</span><div class="big">Personal<br>Training</div><p>A coach, a plan, and nowhere to hide. Fully personal programming plus nutrition targets.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="block schedule" id="schedule">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Class Schedule</p>
+      <h2>This week at HYDRA</h2>
+      <p>Tap a day to see its classes. Spots update live — when a class shows "almost full," it is.</p>
+    </div>
+    <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Choose a day"></div>
+    <div class="sched-list" id="schedList"></div>
+  </div>
+</section>
+
+<section class="block coaches" id="coaches" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="reveal"><img class="team" src="coaches.jpg" alt="The HYDRA Athletics coaching team"></div>
+    <div class="reveal">
+      <p class="eyebrow">Coaches</p>
+      <h2>Led by people who lift</h2>
+      <p style="color:var(--muted);margin-top:12px">No clipboard tourists. Every HYDRA coach trains in the program they teach and is certified, insured, and actually nice.</p>
+      <div class="coach-list">
+        <div class="coach"><div class="avatar"><span>DR</span></div><div><h3>Coach Dre — Strength</h3><p>12 years under the bar, 40+ powerlifters coached to the platform. Owns the 6 AM crew.</p></div></div>
+        <div class="coach"><div class="avatar"><span>MV</span></div><div><h3>Coach Maya — Boxing &amp; Aqua</h3><p>Former amateur boxer who now runs the pool program too. Yes, both. No, we don't know how either.</p></div></div>
+        <div class="coach"><div class="avatar"><span>KT</span></div><div><h3>Coach Kai — Mobility &amp; HIIT</h3><p>The reason our lifters can touch their toes. Breathing, stretching, and engine-building.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>Simple, like a deadlift</h2>
+      <p>No joining fee this month. Every plan starts with a free week — decide after you've trained, not before.</p>
+    </div>
+    <div style="text-align:center" class="reveal">
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button id="btnMonthly" class="active" type="button">Monthly</button>
+        <button id="btnYearly" type="button">Yearly <span class="save">−20%</span></button>
+      </div>
+    </div>
+    <div class="price-grid">
+      <article class="plan-card reveal">
+        <div class="pname">Splash</div>
+        <p class="pdesc">Gym floor access, start here</p>
+        <div class="plan-price"><span class="amt" data-m="29" data-y="23">$29</span><span class="per">/ month</span></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Full gym floor, 5 AM – 11 PM</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Locker room &amp; showers</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 1 class per week</li>
+        </ul>
+        <a class="btn btn-ghost" href="#trial">Start Free Week</a>
+      </article>
+      <article class="plan-card hot reveal">
+        <span class="hot-badge">Most popular</span>
+        <div class="pname">Surge</div>
+        <p class="pdesc">Everything, unlimited</p>
+        <div class="plan-price"><span class="amt" data-m="49" data-y="39">$49</span><span class="per">/ month</span></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Everything in Splash</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Unlimited classes — all programs</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Pool &amp; recovery zone access</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> HYDRA app programming</li>
+        </ul>
+        <a class="btn btn-aqua" href="#trial">Start Free Week</a>
+      </article>
+      <article class="plan-card reveal">
+        <div class="pname">Tidal</div>
+        <p class="pdesc">Surge + personal coaching</p>
+        <div class="plan-price"><span class="amt" data-m="99" data-y="79">$99</span><span class="per">/ month</span></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Everything in Surge</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 4 personal training sessions / month</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Nutrition targets &amp; monthly check-ins</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2fd8f2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 2 guest passes / month</li>
+        </ul>
+        <a class="btn btn-ghost" href="#trial">Start Free Week</a>
+      </article>
+    </div>
+    <p id="billNote" style="text-align:center;color:var(--muted);font-size:14px;margin-top:20px">Billed monthly. Cancel anytime in the app — no phone call, no guilt trip.</p>
+  </div>
+</section>
+
+<section class="block bmi">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Know Your Start</p>
+      <h2>Check your BMI in 10 seconds</h2>
+      <p style="color:var(--muted);margin-top:12px">It's one number, not a verdict — but it's a useful starting line. Enter your height and weight and we'll show where you stand and which program our coaches would point you to first.</p>
+    </div>
+    <div class="bmi-card reveal">
+      <label for="bH">Height (cm)</label>
+      <input id="bH" type="number" inputmode="decimal" placeholder="e.g. 178" min="100" max="250">
+      <label for="bW">Weight (kg)</label>
+      <input id="bW" type="number" inputmode="decimal" placeholder="e.g. 82" min="30" max="400">
+      <button class="btn btn-aqua" id="bmiBtn" type="button" style="width:100%;justify-content:center">Calculate My BMI</button>
+      <div class="bmi-result" id="bmiResult" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="reviews" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Member Reviews</p>
+      <h2>Rated 4.9 by Miami</h2>
+      <p>Sample reviews shown in the style of our Google profile.</p>
+    </div>
+    <div class="reviews-grid">
+      <article class="rev reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Joined for the pool, stayed for the 6 AM strength crew. Coach Dre rebuilt my deadlift from 225 to 365 in a year. This place is a family that sweats."</p><div class="who">Marcus D.</div><div class="meta">Member since 2024 · Surge plan</div></article>
+      <article class="rev reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Boxing with Maya is the hardest fun I've ever had. The free week hooked me in two sessions — and cancelling my old gym took one tap, unlike theirs."</p><div class="who">Alina R.</div><div class="meta">Member since 2025 · Tidal plan</div></article>
+      <article class="rev reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>"Bad knees kept me out of gyms for a decade. Aqua training got me moving again, and mobility classes got me back on the floor. Down 18 lbs, up a whole life."</p><div class="who">George T.</div><div class="meta">Member since 2023 · Surge plan</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="block trial" id="trial">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Free Trial Week</p>
+      <h2>Seven days. Every class. Zero dollars.</h2>
+      <p style="color:#a9bfc9;margin-top:12px">Full access for a week — gym floor, all classes, pool and recovery zone. No card required. If you don't love it, you never hear from us again.</p>
+    </div>
+    <form class="tr reveal" id="trForm" novalidate>
+      <h3>Claim your free week</h3>
+      <p class="f-sub">We'll text your pass within the hour, during opening times.</p>
+      <div class="f-row">
+        <div class="f-group"><label for="tName">Your name</label><input id="tName" type="text" placeholder="Jordan Miller" required></div>
+        <div class="f-group"><label for="tPhone">Mobile phone</label><input id="tPhone" type="tel" placeholder="(305) 555-0100" required></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label for="tGoal">Main goal</label>
+          <select id="tGoal" required>
+            <option value="">Choose…</option>
+            <option>Build strength</option>
+            <option>Lose weight</option>
+            <option>Learn boxing</option>
+            <option>Low-impact / aqua</option>
+            <option>Just move more</option>
+          </select>
+        </div>
+        <div class="f-group"><label for="tWhen">Preferred time</label>
+          <select id="tWhen" required>
+            <option value="">Choose…</option>
+            <option>Early morning (5–8 AM)</option>
+            <option>Midday</option>
+            <option>Evening (5–9 PM)</option>
+            <option>Weekends</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-aqua" type="submit">Send My Free Pass</button>
+      <div class="form-ok" id="formOk" role="status">You're in — free week claimed. Watch your phone for the pass text, and bring workout clothes and a water bottle. First drop's on us.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>HYDRA Athletics</h4>
+        <p style="font-size:14.5px;max-width:30em">Miami's complete training club — strength, boxing, aqua and mobility, with a recovery zone and a community that shows up for each other.</p>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul><li><a href="#programs">Strength</a></li><li><a href="#programs">Boxing</a></li><li><a href="#programs">Aqua training</a></li><li><a href="#programs">Yoga &amp; mobility</a></li><li><a href="#programs">Personal training</a></li></ul>
+      </div>
+      <div>
+        <h4>Club</h4>
+        <ul><li><a href="#schedule">Class schedule</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#trial">Free trial week</a></li></ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul><li><a href="tel:+13055550142">(305) 555-0142</a></li><li>2400 Biscayne Blvd</li><li>Miami, FL 33137</li><li>Open 5 AM – 11 PM daily</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> HYDRA Athletics. All rights reserved.</span>
+      <span class="demo-note">Concept website designed &amp; built by Hafeez Shoukat as a portfolio demonstration.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="cb-call" href="tel:+13055550142">Call Us</a>
+  <a class="cb-book" href="#trial">Free Week</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Header shadow + mobile nav */
+  var header=document.getElementById('siteHeader');
+  window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>8);},{passive:true});
+  var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){var o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+
+  /* Scroll reveals */
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* Ticker: duplicate content for a seamless loop */
+  var track=document.getElementById('tickerTrack');
+  track.innerHTML+=track.innerHTML;
+
+  /* Count-up stats */
+  function countUp(el){
+    var to=parseInt(el.getAttribute('data-to'),10),t0=null,dur=1400;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step);}
+    if(reduced){el.textContent=to.toLocaleString();return;}
+    requestAnimationFrame(step);
+  }
+  var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){countUp(en.target);io2.unobserve(en.target);}});},{threshold:.5});
+  document.querySelectorAll('.count').forEach(function(el){io2.observe(el);});
+
+  /* Water-drop canvas in the hero */
+  var canvas=document.getElementById('dropCanvas'),ctx=canvas.getContext('2d'),drops=[],ripples=[],running=true,W=0,H=0;
+  function sizeCanvas(){var r=canvas.parentElement.getBoundingClientRect();W=canvas.width=r.width;H=canvas.height=r.height;}
+  function newDrop(init){
+    return {x:Math.random()*W,y:init?Math.random()*H:-20,len:10+Math.random()*16,speed:2.2+Math.random()*3.4,wob:Math.random()*Math.PI*2,r:1+Math.random()*1.6};
+  }
+  function tick(){
+    if(!running){requestAnimationFrame(tick);return;}
+    ctx.clearRect(0,0,W,H);
+    ctx.lineCap='round';
+    for(var i=0;i<drops.length;i++){
+      var d=drops[i];d.wob+=0.03;d.y+=d.speed;d.x+=Math.sin(d.wob)*0.4;
+      var grad=ctx.createLinearGradient(d.x,d.y-d.len,d.x,d.y);
+      grad.addColorStop(0,'rgba(47,216,242,0)');grad.addColorStop(1,'rgba(47,216,242,0.75)');
+      ctx.strokeStyle=grad;ctx.lineWidth=d.r;
+      ctx.beginPath();ctx.moveTo(d.x,d.y-d.len);ctx.lineTo(d.x,d.y);ctx.stroke();
+      ctx.beginPath();ctx.fillStyle='rgba(140,235,255,0.9)';
+      ctx.arc(d.x,d.y,d.r+0.6,0,Math.PI*2);ctx.fill();
+      if(d.y>H*0.92){ripples.push({x:d.x,y:H*0.92,r:2,a:0.55});drops[i]=newDrop(false);}
+    }
+    for(var j=ripples.length-1;j>=0;j--){
+      var rp=ripples[j];rp.r+=1.5;rp.a-=0.012;
+      if(rp.a<=0){ripples.splice(j,1);continue;}
+      ctx.beginPath();ctx.strokeStyle='rgba(47,216,242,'+rp.a+')';ctx.lineWidth=1.4;
+      ctx.ellipse(rp.x,rp.y,rp.r,rp.r*0.32,0,0,Math.PI*2);ctx.stroke();
+    }
+    requestAnimationFrame(tick);
+  }
+  if(!reduced){
+    sizeCanvas();
+    for(var k=0;k<26;k++)drops.push(newDrop(true));
+    tick();
+    window.addEventListener('resize',sizeCanvas);
+    new IntersectionObserver(function(es){running=es[0].isIntersecting;}).observe(canvas);
+  }
+
+  /* Button ripple effect */
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      if(reduced)return;
+      var rect=b.getBoundingClientRect(),s=document.createElement('span');
+      s.className='ripple';
+      var size=Math.max(rect.width,rect.height);
+      s.style.width=s.style.height=size+'px';
+      s.style.left=(e.clientX-rect.left-size/2)+'px';
+      s.style.top=(e.clientY-rect.top-size/2)+'px';
+      b.appendChild(s);
+      setTimeout(function(){s.remove();},650);
+    });
+  });
+
+  /* Class schedule tabs */
+  var SCHED={
+    Mon:[["6:00 AM","Iron Strength","Coach Dre","8 spots left"],["7:30 AM","Aqua Burn","Coach Maya","12 spots left"],["12:15 PM","Lunch Express HIIT","Coach Kai","6 spots left"],["5:30 PM","Boxing Fundamentals","Coach Maya","Almost full"],["7:00 PM","Mobility & Breath","Coach Kai","10 spots left"]],
+    Tue:[["6:00 AM","Metcon Engine","Coach Kai","9 spots left"],["9:00 AM","Yoga Flow","Coach Kai","14 spots left"],["12:15 PM","Strength Foundations","Coach Dre","7 spots left"],["5:30 PM","Sparring Drills","Coach Maya","Almost full"],["6:45 PM","Aqua Deep","Coach Maya","11 spots left"]],
+    Wed:[["6:00 AM","Iron Strength","Coach Dre","5 spots left"],["7:30 AM","Aqua Burn","Coach Maya","13 spots left"],["12:15 PM","Lunch Express HIIT","Coach Kai","8 spots left"],["5:30 PM","Boxing Fundamentals","Coach Maya","9 spots left"],["7:00 PM","Mobility & Breath","Coach Kai","12 spots left"]],
+    Thu:[["6:00 AM","Metcon Engine","Coach Kai","10 spots left"],["9:00 AM","Strength Foundations","Coach Dre","6 spots left"],["12:15 PM","Yoga Flow","Coach Kai","15 spots left"],["5:30 PM","Fight Conditioning","Coach Maya","Almost full"],["6:45 PM","Aqua Deep","Coach Maya","9 spots left"]],
+    Fri:[["6:00 AM","Iron Strength","Coach Dre","7 spots left"],["7:30 AM","Aqua Burn","Coach Maya","10 spots left"],["12:15 PM","Lunch Express HIIT","Coach Kai","11 spots left"],["5:30 PM","Open Mat & Bags","Coach Maya","Drop-in"],["7:00 PM","Sunset Yoga","Coach Kai","13 spots left"]],
+    Sat:[["8:00 AM","Weekend Warrior HIIT","Coach Kai","14 spots left"],["9:30 AM","Boxing Fundamentals","Coach Maya","8 spots left"],["11:00 AM","Aqua Family","Coach Maya","16 spots left"],["12:30 PM","Strength Club","Coach Dre","9 spots left"]],
+    Sun:[["9:00 AM","Long Slow Yoga","Coach Kai","15 spots left"],["10:30 AM","Aqua Recovery","Coach Maya","12 spots left"],["12:00 PM","Open Gym Coaching","Coach Dre","Drop-in"]]
+  };
+  var tabs=document.getElementById('dayTabs'),list=document.getElementById('schedList');
+  var days=Object.keys(SCHED),todayIdx=(new Date().getDay()+6)%7;
+  function renderDay(day){
+    list.innerHTML='';
+    SCHED[day].forEach(function(r){
+      var row=document.createElement('div');row.className='sched-row';
+      var low=r[3]==='Almost full';
+      row.innerHTML='<span class="time"></span><span><span class="cls"></span><br><span class="coach"></span></span><span class="spots'+(low?' low':'')+'"></span>';
+      row.querySelector('.time').textContent=r[0];
+      row.querySelector('.cls').textContent=r[1];
+      row.querySelector('.coach').textContent='with '+r[2];
+      row.querySelector('.spots').textContent=r[3];
+      list.appendChild(row);
+    });
+    tabs.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-day')===day);});
+  }
+  days.forEach(function(d){
+    var b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('data-day',d);b.setAttribute('role','tab');
+    b.addEventListener('click',function(){renderDay(d);});
+    tabs.appendChild(b);
+  });
+  renderDay(days[todayIdx]);
+
+  /* Pricing toggle */
+  var bm=document.getElementById('btnMonthly'),by=document.getElementById('btnYearly'),note=document.getElementById('billNote');
+  function setBilling(yearly){
+    bm.classList.toggle('active',!yearly);by.classList.toggle('active',yearly);
+    document.querySelectorAll('.plan-price .amt').forEach(function(a){
+      a.textContent='$'+(yearly?a.getAttribute('data-y'):a.getAttribute('data-m'));
+    });
+    note.textContent=yearly?'Billed yearly — two months on us, already in the price. Cancel anytime.':'Billed monthly. Cancel anytime in the app — no phone call, no guilt trip.';
+  }
+  bm.addEventListener('click',function(){setBilling(false);});
+  by.addEventListener('click',function(){setBilling(true);});
+
+  /* BMI calculator */
+  document.getElementById('bmiBtn').addEventListener('click',function(){
+    var h=parseFloat(document.getElementById('bH').value),w=parseFloat(document.getElementById('bW').value),res=document.getElementById('bmiResult');
+    if(!h||!w||h<100||h>250||w<30||w>400){res.className='bmi-result show';res.innerHTML='<p>Please enter a height between 100–250 cm and a weight between 30–400 kg.</p>';return;}
+    var bmi=w/Math.pow(h/100,2),cat,advice;
+    if(bmi<18.5){cat='Underweight';advice='Our coaches would start you on Strength Foundations with a nutrition plan to build healthy mass.';}
+    else if(bmi<25){cat='Healthy range';advice='Great base. Members like you usually love Surge — unlimited classes to keep progressing.';}
+    else if(bmi<30){cat='Overweight';advice='A perfect starting point for Aqua Burn plus two strength sessions a week — kind to joints, serious results.';}
+    else{cat='Obese range';advice='Start with Aqua Training — low impact, real burn — with a coach-built plan. Your first week is free either way.';}
+    res.className='bmi-result show';
+    res.innerHTML='<span class="bignum">'+bmi.toFixed(1)+'</span> &nbsp;<strong style="color:#fff">'+cat+'</strong><p style="margin-top:8px">'+advice+'</p>';
+  });
+
+  /* Trial form */
+  var form=document.getElementById('trForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ids=['tName','tPhone','tGoal','tWhen'],valid=true;
+    ids.forEach(function(id){var f=document.getElementById(id);if(!f.value.trim()){valid=false;f.style.borderColor='#c0392b';}else{f.style.borderColor='';}});
+    if(!valid)return;
+    document.getElementById('formOk').classList.add('show');
+    form.querySelector('button[type=submit]').textContent='Free Week Claimed ✓';
+  });
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
